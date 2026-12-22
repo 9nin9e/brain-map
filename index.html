@@ -56,6 +56,7 @@ footer summary{cursor:pointer;padding:6px 0}footer div{max-height:34vh;overflow:
 <button id="in" aria-pressed="false">المناطق العميقة</button><p id="hint">اسحب للتدوير، واضغط على أي منطقة</p>
 <section id="card" aria-live="polite" hidden></section></main>
 <footer><details><summary>للتعليم فقط، وليس مرجعاً طبياً. عن النموذج والمصادر</summary><div>
+<p>الموقع يعدّ الزيارات فقط عبر خدمة Abacus، وما نجمع اسمك ولا نشاطك.</p>
 <p>النموذج للتعليم وليس للتشخيص. العقل يشتغل كشبكة، وكل نشاط يشغّل مناطق كثيرة، والمذكور هنا أبرزها.  حدود المناطق تقريبية، والمناطق اللغوية في الجهة اليسار عند أغلب الناس.</p>
 <p>الوظائف: <a href="https://www.ninds.nih.gov/health-information/public-education/brain-basics/brain-basics-know-your-brain">NINDS: Know Your Brain</a>. لكل منطقة دراسة مربوطة في بطاقتها. التأمل واللوزة: <a href="https://pubmed.ncbi.nlm.nih.gov/27429096/">Gotink 2016</a>. قوائم الأنشطة استنتاج من وظيفة كل منطقة، وما انقاس كل نشاط فيها بدراسة مستقلة.</p>
 <p>الشكل من متوسط صور رنين لأدمغة حقيقية: سطح fsaverage5 من FreeSurfer، وتقسيم Desikan-Killiany من ENIGMA Toolbox و atlasreader. تعرّجات المخيخ مرسومة للتوضيح، والفواصل بين المناطق مضافة عشان تبان.</p></div></details></footer>
@@ -159,6 +160,12 @@ addEventListener('keydown',e=>{if(e.key==='Escape')pick(null)});
 const ro=new ResizeObserver(()=>{const w=stage.clientWidth,h=stage.clientHeight;if(!w||!h)return;R.setSize(w,h);cam.aspect=w/h;cam.position.sub(C).setLength(dist()).add(C);shift();cam.updateProjectionMatrix();ctl.update();tags()});ro.observe(stage);
 const mo=new MutationObserver(paint);mo.observe(document.documentElement,{attributeFilter:['data-theme']});matchMedia('(prefers-color-scheme:dark)').addEventListener('change',paint);
 chips();requestAnimationFrame(frame);
+// Counts opens, and each browser once as a person. Only on the live site, so tests do not count.
+if(location.hostname==='9nin9e.github.io'){
+  const hit=k=>fetch('https://abacus.jasoncameron.dev/hit/9nin9e-brain-map/'+k).then(r=>{if(!r.ok)throw 0});
+  hit('visits').catch(()=>{});
+  try{if(!localStorage.getItem('counted'))hit('people').then(()=>localStorage.setItem('counted','1')).catch(()=>{})}catch{}
+}
 boot().catch(()=>{$('load').textContent='ما قدرنا نحمّل النموذج. حدّث الصفحة وجرّب مرة ثانية.'});
 }
 </script></body></html>
