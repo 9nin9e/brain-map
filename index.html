@@ -43,6 +43,10 @@ h1{font-size:clamp(22px,3.4vw,34px);line-height:1.15;margin:0;flex:1 1 auto}
 .dots{display:flex;gap:4px;margin:8px 0}.dots i{flex:1;height:12px;border-radius:3px;background:var(--line)}.dots i.on{background:var(--c)}
 #q{width:100%;min-height:44px;font:inherit;padding:0 12px;border:1.5px solid var(--mut);border-radius:9px;background:var(--bg);color:var(--ink)}
 .rows{margin:6px 0 0;padding:0;max-height:250px;overflow:auto;border-bottom:1px solid var(--line)}.rows label{display:flex;gap:10px;align-items:center;min-height:44px;border-top:1px solid var(--line);cursor:pointer;padding:3px 2px}.rows span{flex:1;line-height:1.35}.rows small{color:var(--mut);display:block;font-size:13px}.rows i{width:10px;height:10px;border-radius:50%;background:var(--c);flex:none}
+.pin{flex:none;min-height:36px;border:1.5px solid var(--line);border-radius:8px;background:none;padding:0 9px;font-size:13px}.pin[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.ideas{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.ideas .pin{min-height:44px;font-size:15px}
+.hb{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:0 10px;align-items:center;border-top:1px solid var(--line);padding:8px 0}.hb label{display:flex;gap:10px;cursor:pointer;line-height:1.35}.hb small{display:block;font-size:13px;color:var(--mut)}.hb b{font-size:18px}.hb .pin{width:36px;padding:0;font-size:18px}
+.wk{grid-column:1/-1;display:flex;gap:4px;margin-top:6px}.wk u{flex:1;height:6px;border-radius:3px;background:var(--line)}.wk u.on{background:#12a06f}
 .week{display:flex;gap:6px;align-items:end;height:74px;direction:rtl}.week div{flex:1;text-align:center;font-size:13px;color:var(--mut)}.week i{display:block;background:var(--ink);border-radius:4px 4px 0 0;min-height:2px}
 #card ul li{background:color-mix(in srgb,var(--c) 20%,var(--card));border-radius:7px;padding:2px 10px;font-size:15px}
 #card .g{background:color-mix(in srgb,var(--c) 20%,var(--card));border-radius:9px;margin:12px -4px 0;padding:8px 12px}
@@ -128,30 +132,44 @@ function pick(k,point){sel=k;const o=k===null?null:mode===1?ACTS[k]:REGIONS[k];c
 const ar=n=>Number(n).toLocaleString('ar-EG',{useGrouping:false}),esc=s=>s.replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const day=(o=0)=>{const d=new Date();d.setDate(d.getDate()-o);return`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
 // Days are saved per person in the artifact's database, with this browser's copy as a fallback.
-let days={},touched=false,store=null,saving=false,again=false;
+let days={},touched=false,store=null,saving=false;
 try{days=JSON.parse(localStorage.getItem('brain-days'))||{}}catch{}
 const done=(d=day())=>(days[d]||[]).filter(a=>MAP[a]);
 const areas=(d=day())=>keys.filter(k=>done(d).some(a=>MAP[a].has(k)));
 const score=(d=day())=>Math.round(areas(d).length/keys.length*100);
 const box=a=>`<label><input type="checkbox" data-a="${esc(a)}" ${done().includes(a)?'checked':''}><span>${esc(a)}</span><time>${dur(a).t}${dur(a).k?' ★':''}</time></label>`;
-async function save(){if(!store)return;if(saving){again=true;return}saving=true;const d=day();try{await store.doc(d).set({done:done(d)})}catch{}saving=false;if(again){again=false;save()}}
-function tick(a,on){const d=day(),l=done().filter(x=>x!==a);days[d]=on?[...l,a]:l;touched=true;try{localStorage.setItem('brain-days',JSON.stringify(days))}catch{}save();refresh()}
+// Habits are one more list beside the days, so they are kept and synced the same way.
+const habits=()=>(days.habits||[]).filter(a=>MAP[a]);
+const did=(a,o)=>(days[day(o)]||[]).includes(a);
+function streak(a){let o=did(a,0)?0:1,n=0;while(did(a,o++))n++;return n}   // today still open does not break it
+function best(a){let m=0,n=0,last=null;for(const d of Object.keys(days).filter(k=>/^\d{4}-\d\d-\d\d$/.test(k)&&days[k].includes(a)).sort()){const t=Date.parse(d);n=last!==null&&t-last===864e5?n+1:1;last=t;m=Math.max(m,n)}return m}
+const nd=n=>n===0?'ابدأ اليوم':n===1?'يوم واحد':n===2?'يومين':ar(n)+(n<11?' أيام':' يوم');
+const keep=()=>{try{localStorage.setItem('brain-days',JSON.stringify(days))}catch{}};
+const queue=new Set();
+async function save(d=day()){queue.add(d);if(!store||saving)return;saving=true;for(const k of queue){queue.delete(k);try{await store.doc(k).set({done:k==='habits'?habits():done(k)})}catch{}}saving=false}
+let pinned=false;
+function pin(a){const l=habits();if(!l.includes(a)&&l.length>2)return;days.habits=l.includes(a)?l.filter(x=>x!==a):[...l,a];pinned=true;keep();save('habits');rows();sum()}
+function tick(a,on){const d=day(),l=done().filter(x=>x!==a);days[d]=on?[...l,a]:l;touched=true;keep();save();refresh()}
 function refresh(){$('pct').textContent=done().length?ar(score())+'٪':'';card.querySelectorAll('input[data-a]').forEach(i=>i.checked=done().includes(i.dataset.a));if(mode===2){sum();mark();paint()}}
 async function link(){try{const c=window.claude;if(!c?.use)return;const[db,user]=await Promise.all([c.use('db'),c.use('user')]);if(!db||!user)return;const id=await user.id();if(!id)return;
   const col=db.collection('data/users/'+id),s=await col.get();if(s.metadata?.fromCache)return;
-  const t=day(),mine=days[t]||[];s.docs.forEach(x=>{const v=x.data().done;if(Array.isArray(v))days[x.id]=v.filter(a=>typeof a==='string')});
-  if(touched)days[t]=[...new Set([...(days[t]||[]),...mine])];store=col;if(done().length)save();refresh()}catch{}}
+  const t=day(),mine=days[t]||[],own=days.habits;s.docs.forEach(x=>{const v=x.data().done;if(Array.isArray(v))days[x.id]=v.filter(a=>typeof a==='string')});
+  if(touched)days[t]=[...new Set([...(days[t]||[]),...mine])];if(pinned)days.habits=own;store=col;if(done().length)save();if(pinned)save('habits');keep();if(mode===2)rows();refresh()}catch{}}
 function daily(){card.hidden=false;card.style.setProperty('--c','var(--on)');card.scrollTop=0;
-  card.innerHTML=`<button id="x" aria-label="إغلاق">×</button><h2>عقلك اليوم</h2><div id="sum"></div><h3><label for="q">وش سويت اليوم؟</label></h3><input id="q" type="search" placeholder="ابحث: جري، قراءة، طبخ…" autocomplete="off"><div class="rows" id="rows"></div><div id="more"></div><h3>آخر ٧ أيام</h3><div class="week" id="week"></div><p class="e">عقلك كله يشتغل طول اليوم، حتى وأنت نايم. النسبة تقيس كم منطقة من الـ١٦ استهدفتها بأنشطتك، مو كم تستخدم من عقلك. <a href="https://mcgovern.mit.edu/2024/01/26/do-we-use-only-10-percent-of-our-brain/">معهد McGovern في MIT</a></p>`;
+  card.innerHTML=`<button id="x" aria-label="إغلاق">×</button><h2>عقلك اليوم</h2><div id="sum"></div><div id="hab"></div><h3><label for="q">وش سويت اليوم؟</label></h3><input id="q" type="search" placeholder="ابحث: جري، قراءة، طبخ…" autocomplete="off"><div class="rows" id="rows"></div><div id="more"></div><h3>آخر ٧ أيام</h3><div class="week" id="week"></div><p class="e">عقلك كله يشتغل طول اليوم، حتى وأنت نايم. النسبة تقيس كم منطقة من الـ١٦ استهدفتها بأنشطتك، مو كم تستخدم من عقلك. <a href="https://mcgovern.mit.edu/2024/01/26/do-we-use-only-10-percent-of-our-brain/">معهد McGovern في MIT</a></p>`;
   $('x').onclick=()=>setMode(0);$('q').oninput=rows;rows();sum();go([-1,.4,-.4])}
 const plain=s=>s.replace(/[\u064B-\u0652]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي');
+const pinBtn=a=>{const on=habits().includes(a);return on||habits().length<3?`<button class="pin" data-pin="${esc(a)}" aria-pressed="${on}" aria-label="${on?'إزالة من عاداتي':'إضافة لعاداتي'}: ${esc(a)}">${on?'من عاداتي':'+ عادة'}</button>`:''};
 function rows(){const w=plain($('q').value.trim()),D=done(),all=Object.keys(MAP).filter(a=>!w||plain(a).includes(w));
   all.sort((a,b)=>D.includes(b)-D.includes(a)||MAP[b].size-MAP[a].size);
-  $('rows').innerHTML=all.map(a=>`<label><input type="checkbox" data-a="${esc(a)}" ${D.includes(a)?'checked':''}><span>${esc(a)}<small>أقل مدة: ${dur(a).t}</small></span>${[...MAP[a]].map(k=>`<i style="--c:${REGIONS[k].c}" title="${REGIONS[k].n}"></i>`).join('')}</label>`).join('')||'<p>ما لقينا هالنشاط. جرّب كلمة ثانية.</p>'}
+  $('rows').innerHTML=all.map(a=>`<label><input type="checkbox" data-a="${esc(a)}" ${D.includes(a)?'checked':''}><span>${esc(a)}<small>أقل مدة: ${dur(a).t}</small></span>${pinBtn(a)}${[...MAP[a]].map(k=>`<i style="--c:${REGIONS[k].c}" title="${REGIONS[k].n}"></i>`).join('')}</label>`).join('')||'<p>ما لقينا هالنشاط. جرّب كلمة ثانية.</p>'}
 function sum(){const A=areas(),left=keys.filter(k=>!A.includes(k)),n=done().length;
   $('sum').innerHTML=`<div class="big"><b>${ar(score())}٪</b><span>${n?`نشّطت ${ar(A.length)} من ${ar(keys.length)} منطقة (الأنشطة: ${ar(n)})`:'علّم على أول نشاط سويته'}</span></div><div class="dots">${keys.map(k=>`<i class="${A.includes(k)?'on':''}" style="--c:${REGIONS[k].c}" title="${REGIONS[k].n}"></i>`).join('')}</div>`;
+  const H=habits(),ideas=['المشي السريع','النوم الكافي','تعلّم مهارة جديدة'].filter(a=>!H.includes(a)).slice(0,3-H.length);
+  $('hab').innerHTML=`<h3>عاداتي</h3>${H.map(a=>{const n=streak(a);return`<div class="hb"><label><input type="checkbox" data-a="${esc(a)}" ${did(a,0)?'checked':''}><span>${esc(a)}<small>أطول استمرار: ${best(a)?nd(best(a)):'–'}</small></span></label><b>${nd(n)}</b><button class="pin" data-pin="${esc(a)}" aria-label="إزالة من عاداتي: ${esc(a)}">×</button><i class="wk" aria-hidden="true">${[6,5,4,3,2,1,0].map(o=>`<u class="${did(a,o)?'on':''}"></u>`).join('')}</i></div>`}).join('')}${ideas.length?`<p class="s">${H.length?'تقدر تضيف '+(3-H.length===1?'عادة وحدة':'عادتين')+' بعد، من هنا أو من القائمة تحت.':'اختر ٣ عادات وثبّت عليها. الاستمرار هو اللي يغيّر عقلك.'}</p><div class="ideas">${ideas.map(a=>`<button class="pin" data-pin="${esc(a)}">+ ${esc(a)}</button>`).join('')}</div>`:''}`;
   $('more').innerHTML=!n?'':left.length?`<h3>باقي لك ${ar(left.length)} · جرّب واحد منها</h3><div class="rows">${left.map(k=>{const a=EASY[k]||REGIONS[k].a[0];return`<label><input type="checkbox" data-a="${esc(a)}"><span>${esc(a)}<small>${REGIONS[k].n}</small></span><i style="--c:${REGIONS[k].c}"></i></label>`}).join('')}</div>`:'<div class="g"><h3>غطّيت كل المناطق اليوم</h3></div>';
   $('week').innerHTML=[6,5,4,3,2,1,0].map(o=>{const d=new Date();d.setDate(d.getDate()-o);const p=score(day(o));return`<div>${p?ar(p)+'٪':'–'}<i style="height:${p*.3}px"></i>${o?d.toLocaleDateString('ar',{weekday:'short'}):'اليوم'}</div>`}).join('')}
+card.addEventListener('click',e=>{const b=e.target.closest('[data-pin]');if(b){e.preventDefault();pin(b.dataset.pin)}});
 card.addEventListener('change',e=>{const a=e.target.dataset.a;if(a)tick(a,e.target.checked)});
 function go(v){const to=dirOf(v),r=dist();if(calm){cam.position.copy(C).addScaledVector(to,r);ctl.update();return}
   const f=cam.position.clone().sub(C);fly={f:f.clone().normalize(),r0:f.length(),to,r,t:performance.now()}}
