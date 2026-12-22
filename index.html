@@ -35,15 +35,7 @@ h1{font-size:clamp(22px,3.4vw,34px);line-height:1.15;margin:0;flex:1 1 auto}
 #card p{margin:0}
 #card ul{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px}
 #card ol{margin:6px 0 0;padding:0;list-style:none;counter-reset:n;}.hd{display:flex;justify-content:space-between;align-items:end}.hd span{font-size:13px;color:var(--mut)}#card time{margin-inline-start:auto;flex:none;font-size:14px;font-weight:500;white-space:nowrap}#card ol li{background:none;padding:8px 0;break-inside:avoid;display:flex;gap:7px;line-height:1.4;border-top:1px solid var(--line)}#card ol li::before{counter-increment:n;margin-top:1px;content:counter(n,arabic-indic);font-weight:700;min-width:1.3em}
-#card ol label{display:flex;gap:7px;cursor:pointer;flex:1}
-#card input[type=checkbox]{appearance:none;flex:none;width:20px;height:20px;margin:1px 0 0;border:2px solid var(--mut);border-radius:6px;display:grid;place-content:center;cursor:pointer}
-#card input[type=checkbox]:checked{background:var(--ink);border-color:var(--ink)}#card input[type=checkbox]:checked::after{content:"";width:5px;height:10px;border:solid var(--bg);border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-1px,-1px)}
 #card .e{font-size:14px;color:var(--mut);margin-top:12px}#card .e a{color:var(--ink)}
-.big{display:flex;align-items:baseline;gap:10px;margin:2px 0}.big b{font-size:54px;line-height:1.1}
-.dots{display:flex;gap:4px;margin:8px 0}.dots i{flex:1;height:12px;border-radius:3px;background:var(--line)}.dots i.on{background:var(--c)}
-#q{width:100%;min-height:44px;font:inherit;padding:0 12px;border:1.5px solid var(--mut);border-radius:9px;background:var(--bg);color:var(--ink)}
-.rows{margin:6px 0 0;padding:0;max-height:250px;overflow:auto;border-bottom:1px solid var(--line)}.rows label{display:flex;gap:10px;align-items:center;min-height:44px;border-top:1px solid var(--line);cursor:pointer;padding:3px 2px}.rows span{flex:1;line-height:1.35}.rows small{color:var(--mut);display:block;font-size:13px}.rows i{width:10px;height:10px;border-radius:50%;background:var(--c);flex:none}
-.week{display:flex;gap:6px;align-items:end;height:74px;direction:rtl}.week div{flex:1;text-align:center;font-size:13px;color:var(--mut)}.week i{display:block;background:var(--ink);border-radius:4px 4px 0 0;min-height:2px}
 #card ul li{background:color-mix(in srgb,var(--c) 20%,var(--card));border-radius:7px;padding:2px 10px;font-size:15px}
 #card .g{background:color-mix(in srgb,var(--c) 20%,var(--card));border-radius:9px;margin:12px -4px 0;padding:8px 12px}
 #card .g h3{margin:0}
@@ -57,14 +49,14 @@ footer summary{cursor:pointer;padding:6px 0}footer div{max-height:34vh;overflow:
 [hidden]{display:none!important}
 @media(max-width:640px){h1{flex-basis:100%;font-size:22px}#card{left:12px!important;right:12px;width:auto;top:auto!important;bottom:8px;max-height:56%}header{padding:10px 14px 4px}.seg{flex:1}.seg button{flex:1;padding:0 6px;font-size:15px}#list{padding-inline:14px}#hint{display:none}}
 </style></head><body>
-<header><h1>خريطة عقلك التفاعلية</h1><div class="seg" role="group" aria-label="طريقة العرض"><button id="m0" aria-pressed="true">مناطق العقل</button><button id="m1" aria-pressed="false">لما أسوي…</button><button id="m2" aria-pressed="false">يومي <b id="pct"></b></button></div></header>
+<header><h1>خريطة عقلك التفاعلية</h1><div class="seg" role="group" aria-label="طريقة العرض"><button id="m0" aria-pressed="true">مناطق العقل</button><button id="m1" aria-pressed="false">لما أسوي…</button></div></header>
 <nav id="list" aria-label="الاختيارات"></nav>
 <main id="stage"><svg id="wires" aria-hidden="true"></svg><div id="tags"></div>
 <div id="load" role="status">جاري تحميل النموذج… <span id="pc"></span></div>
-<button id="in" aria-pressed="false">شوف الداخل</button><p id="hint">اسحب للتدوير، واضغط على أي منطقة</p>
+<button id="in" aria-pressed="false">المناطق العميقة</button><p id="hint">اسحب للتدوير، واضغط على أي منطقة</p>
 <section id="card" aria-live="polite" hidden></section></main>
 <footer><details><summary>للتعليم فقط، وليس مرجعاً طبياً. عن النموذج والمصادر</summary><div>
-<p>النموذج للتعليم وليس للتشخيص. العقل يشتغل كشبكة، وكل نشاط يشغّل مناطق كثيرة، والمذكور هنا أبرزها. أيامك تنحفظ في متصفحك فقط، وما نشوفها. حدود المناطق تقريبية، والمناطق اللغوية في الجهة اليسار عند أغلب الناس.</p>
+<p>النموذج للتعليم وليس للتشخيص. العقل يشتغل كشبكة، وكل نشاط يشغّل مناطق كثيرة، والمذكور هنا أبرزها.  حدود المناطق تقريبية، والمناطق اللغوية في الجهة اليسار عند أغلب الناس.</p>
 <p>الوظائف: <a href="https://www.ninds.nih.gov/health-information/public-education/brain-basics/brain-basics-know-your-brain">NINDS: Know Your Brain</a>. لكل منطقة دراسة مربوطة في بطاقتها. التأمل واللوزة: <a href="https://pubmed.ncbi.nlm.nih.gov/27429096/">Gotink 2016</a>. قوائم الأنشطة استنتاج من وظيفة كل منطقة، وما انقاس كل نشاط فيها بدراسة مستقلة.</p>
 <p>الشكل من متوسط صور رنين لأدمغة حقيقية: سطح fsaverage5 من FreeSurfer، وتقسيم Desikan-Killiany من ENIGMA Toolbox و atlasreader. تعرّجات المخيخ مرسومة للتوضيح، والفواصل بين المناطق مضافة عشان تبان.</p></div></details></footer>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
@@ -106,57 +98,30 @@ function anchor(k){const[g0,n]=geoms[k],ix=geoms.idx,d=cam.position.clone().sub(
   const both=!['broca','wernicke','cerebellum','brainstem'].includes(k),st=Math.max(3,Math.floor(n/1200/3)*3);
   for(let i=g0;i<g0+n;i+=st){p.fromArray(pos,ix[i]*3);if(both&&p.x*s<2)continue;c.add(p);m++}c.divideScalar(m||1);
   for(let i=g0;i<g0+n;i+=st){p.fromArray(pos,ix[i]*3);if(both&&p.x*s<2)continue;const v=p.dot(d)-.7*p.distanceTo(c);if(v>bs){bs=v;best=p.clone()}}return best}
-const lit=()=>mode===2?areas():sel===null?null:mode?Object.keys(ACTS[sel].r):[sel];
-function paint(){if(!ready)return;const L=lit(),ghost=inside||(mode!==2&&L&&L.some(DEEP));
+const lit=()=>sel===null?null:mode?Object.keys(ACTS[sel].r):[sel];
+function paint(){if(!ready)return;const L=lit(),ghost=inside||(L&&L.some(DEEP));
   const dark=getComputedStyle(document.body).backgroundColor.match(/\d+/)[0]<90,dim=new THREE.Color(dark?'#4d4556':'#cfc9d6');
   for(const k in mats){const m=mats[k],on=L&&L.includes(k),r=REGIONS[k],outer=k==='core'||k==='insula'||!DEEP(k);
     m.color.set(r&&(!L||on)?r.c:dim).convertSRGBToLinear();
     const see=ghost&&outer&&!on&&!(k==='insula'&&!L);m.transparent=see;m.opacity=see?(L?.13:.11):1;m.depthWrite=!see;m.visible=!(k==='core'&&ghost);
     m.emissive.set(on?r.c:0).convertSRGBToLinear();m.emissiveIntensity=on?.18:0;m.needsUpdate=true}
   deep.forEach(m=>m.visible=!!ghost);$('in').setAttribute('aria-pressed',inside);tags();dirty=true}
-function chips(){$('list').innerHTML=mode===1?ACTS.map((a,i)=>`<button data-k="${i}">${a.n}</button>`).join(''):keys.map(k=>`<button data-k="${k}" style="--c:${REGIONS[k].c}"><i></i>${REGIONS[k].n}</button>`).join('');$('list').scrollLeft=0;mark()}
-function mark(){const A=mode===2?areas():[];for(const b of $('list').children){const on=mode===2?A.includes(b.dataset.k):b.dataset.k===String(sel);if(mode===2){b.setAttribute('aria-pressed',on);continue}b.setAttribute('aria-pressed',on);if(on&&sel!==null){const l=$('list').getBoundingClientRect(),r=b.getBoundingClientRect();$('list').scrollBy({left:r.left+r.width/2-l.left-l.width/2,behavior:calm?'auto':'smooth'})}}}
-function pick(k,point){sel=k;const o=k===null?null:mode===1?ACTS[k]:REGIONS[k];card.hidden=!o;
+function chips(){$('list').innerHTML=mode?ACTS.map((a,i)=>`<button data-k="${i}">${a.n}</button>`).join(''):keys.map(k=>`<button data-k="${k}" style="--c:${REGIONS[k].c}"><i></i>${REGIONS[k].n}</button>`).join('');$('list').scrollLeft=0;mark()}
+function mark(){for(const b of $('list').children){const on=b.dataset.k===String(sel);b.setAttribute('aria-pressed',on);if(on&&sel!==null){const l=$('list').getBoundingClientRect(),r=b.getBoundingClientRect();$('list').scrollBy({left:r.left+r.width/2-l.left-l.width/2,behavior:calm?'auto':'smooth'})}}}
+function pick(k,point){sel=k;const o=k===null?null:mode?ACTS[k]:REGIONS[k];card.hidden=!o;
   if(o){card.style.setProperty('--c',o.c||'var(--on)');card.scrollTop=0;
     const gain=`<div class="g"><h3>الفايدة لك</h3><p>${o.g}</p></div>`;
     if(mode)card.innerHTML=`<button id="x" aria-label="إغلاق">×</button><h2>لما ${o.n}</h2><p class="s">أقل مدة: ${o.m}</p><h3>وش يصير في عقلك وجسمك</h3><p>${o.w}</p><h3>المناطق اللي تنشط</h3><ul>${Object.keys(o.r).map(r=>`<li style="--c:${REGIONS[r].c}"><b>${REGIONS[r].n}</b> ${o.r[r]}</li>`).join('')}</ul>${gain}`;
     else{const st=[...new Set(o.a.map(a=>dur(a).k).filter(Boolean))];
-      card.innerHTML=`<button id="x" aria-label="إغلاق">×</button><h2>${o.n}</h2><p class="s">${o.s}</p><p class="j">${o.job}</p>${gain}<div class="hd"><h3>أنشطة تشغّلها</h3><span>أقل مدة</span></div><ol>${o.a.map(x=>`<li>${box(x)}</li>`).join('')}</ol><p class="e">المنطقة تنشط من أول ثواني. المدة هي أقل جلسة أقترحها، والنجمة تعني إنها مأخوذة من دراسة.${st.map(k=>`<br>★ ${S[k][0]}. <a href="${S[k][1]}">${S[k][2]}</a>`).join('')}</p><h3>وش يصير لما تنشط</h3><p>${o.w}</p><p class="e"><b>من الأبحاث:</b> ${o.e[0]} <a href="${o.e[1]}">${o.e[2]}</a></p>`}
+      card.innerHTML=`<button id="x" aria-label="إغلاق">×</button><h2>${o.n}</h2><p class="s">${o.s}</p><p class="j">${o.job}</p>${gain}<div class="hd"><h3>أنشطة تشغّلها</h3><span>أقل مدة</span></div><ol>${o.a.map(x=>`<li><span>${esc(x)}</span><time>${dur(x).t}${dur(x).k?' ★':''}</time></li>`).join('')}</ol><p class="e">المنطقة تنشط من أول ثواني. المدة هي أقل جلسة أقترحها، والنجمة تعني إنها مأخوذة من دراسة.${st.map(k=>`<br>★ ${S[k][0]}. <a href="${S[k][1]}">${S[k][2]}</a>`).join('')}</p><h3>وش يصير لما تنشط</h3><p>${o.w}</p><p class="e"><b>من الأبحاث:</b> ${o.e[0]} <a href="${o.e[1]}">${o.e[2]}</a></p>`}
     $('x').onclick=()=>pick(null);
     if(!point)go(o.v)}
   anchors={};if(point)anchors[k]=point;shift();mark();paint()}
-const ar=n=>Number(n).toLocaleString('ar-EG',{useGrouping:false}),esc=s=>s.replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const day=(o=0)=>{const d=new Date();d.setDate(d.getDate()-o);return`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
-// Days are saved per person in the artifact's database, with this browser's copy as a fallback.
-let days={},touched=false,store=null,saving=false,again=false;
-try{days=JSON.parse(localStorage.getItem('brain-days'))||{}}catch{}
-const done=(d=day())=>(days[d]||[]).filter(a=>MAP[a]);
-const areas=(d=day())=>keys.filter(k=>done(d).some(a=>MAP[a].has(k)));
-const score=(d=day())=>Math.round(areas(d).length/keys.length*100);
-const box=a=>`<label><input type="checkbox" data-a="${esc(a)}" ${done().includes(a)?'checked':''}><span>${esc(a)}</span><time>${dur(a).t}${dur(a).k?' ★':''}</time></label>`;
-async function save(){if(!store)return;if(saving){again=true;return}saving=true;const d=day();try{await store.doc(d).set({done:done(d)})}catch{}saving=false;if(again){again=false;save()}}
-function tick(a,on){const d=day(),l=done().filter(x=>x!==a);days[d]=on?[...l,a]:l;touched=true;try{localStorage.setItem('brain-days',JSON.stringify(days))}catch{}save();refresh()}
-function refresh(){$('pct').textContent=done().length?ar(score())+'٪':'';card.querySelectorAll('input[data-a]').forEach(i=>i.checked=done().includes(i.dataset.a));if(mode===2){sum();mark();paint()}}
-async function link(){try{const c=window.claude;if(!c?.use)return;const[db,user]=await Promise.all([c.use('db'),c.use('user')]);if(!db||!user)return;const id=await user.id();if(!id)return;
-  const col=db.collection('data/users/'+id),s=await col.get();if(s.metadata?.fromCache)return;
-  const t=day(),mine=days[t]||[];s.docs.forEach(x=>{const v=x.data().done;if(Array.isArray(v))days[x.id]=v.filter(a=>typeof a==='string')});
-  if(touched)days[t]=[...new Set([...(days[t]||[]),...mine])];store=col;if(done().length)save();refresh()}catch{}}
-function daily(){card.hidden=false;card.style.setProperty('--c','var(--on)');card.scrollTop=0;
-  card.innerHTML=`<button id="x" aria-label="إغلاق">×</button><h2>عقلك اليوم</h2><div id="sum"></div><h3><label for="q">وش سويت اليوم؟</label></h3><input id="q" type="search" placeholder="ابحث: جري، قراءة، طبخ…" autocomplete="off"><div class="rows" id="rows"></div><div id="more"></div><h3>آخر ٧ أيام</h3><div class="week" id="week"></div><p class="e">عقلك كله يشتغل طول اليوم، حتى وأنت نايم. النسبة تقيس كم منطقة من الـ١٦ استهدفتها بأنشطتك، مو كم تستخدم من عقلك. <a href="https://mcgovern.mit.edu/2024/01/26/do-we-use-only-10-percent-of-our-brain/">معهد McGovern في MIT</a></p>`;
-  $('x').onclick=()=>setMode(0);$('q').oninput=rows;rows();sum();go([-1,.4,-.4])}
-const plain=s=>s.replace(/[\u064B-\u0652]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي');
-function rows(){const w=plain($('q').value.trim()),D=done(),all=Object.keys(MAP).filter(a=>!w||plain(a).includes(w));
-  all.sort((a,b)=>D.includes(b)-D.includes(a)||MAP[b].size-MAP[a].size);
-  $('rows').innerHTML=all.map(a=>`<label><input type="checkbox" data-a="${esc(a)}" ${D.includes(a)?'checked':''}><span>${esc(a)}<small>أقل مدة: ${dur(a).t}</small></span>${[...MAP[a]].map(k=>`<i style="--c:${REGIONS[k].c}" title="${REGIONS[k].n}"></i>`).join('')}</label>`).join('')||'<p>ما لقينا هالنشاط. جرّب كلمة ثانية.</p>'}
-function sum(){const A=areas(),left=keys.filter(k=>!A.includes(k)),n=done().length;
-  $('sum').innerHTML=`<div class="big"><b>${ar(score())}٪</b><span>${n?`نشّطت ${ar(A.length)} من ${ar(keys.length)} منطقة (الأنشطة: ${ar(n)})`:'علّم على أول نشاط سويته'}</span></div><div class="dots">${keys.map(k=>`<i class="${A.includes(k)?'on':''}" style="--c:${REGIONS[k].c}" title="${REGIONS[k].n}"></i>`).join('')}</div>`;
-  $('more').innerHTML=!n?'':left.length?`<h3>باقي لك ${ar(left.length)} · جرّب واحد منها</h3><div class="rows">${left.map(k=>{const a=EASY[k]||REGIONS[k].a[0];return`<label><input type="checkbox" data-a="${esc(a)}"><span>${esc(a)}<small>${REGIONS[k].n}</small></span><i style="--c:${REGIONS[k].c}"></i></label>`}).join('')}</div>`:'<div class="g"><h3>غطّيت كل المناطق اليوم</h3></div>';
-  $('week').innerHTML=[6,5,4,3,2,1,0].map(o=>{const d=new Date();d.setDate(d.getDate()-o);const p=score(day(o));return`<div>${p?ar(p)+'٪':'–'}<i style="height:${p*.3}px"></i>${o?d.toLocaleDateString('ar',{weekday:'short'}):'اليوم'}</div>`}).join('')}
-card.addEventListener('change',e=>{const a=e.target.dataset.a;if(a)tick(a,e.target.checked)});
+const esc=s=>s.replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 function go(v){const to=dirOf(v),r=dist();if(calm){cam.position.copy(C).addScaledVector(to,r);ctl.update();return}
   const f=cam.position.clone().sub(C);fly={f:f.clone().normalize(),r0:f.length(),to,r,t:performance.now()}}
 function shift(){const w=stage.clientWidth,h=stage.clientHeight,open=!card.hidden;if(w>640)cam.setViewOffset(w,h,open?-Math.min(170,w*.16):0,0,w,h);else cam.setViewOffset(w,h,0,open?h*.25:0,w,h);dirty=true}
-function tags(){const ks=!ready||mode===2?[]:mode?(lit()||[]):sel!==null?[]:stage.clientWidth<=640?[]:keys.filter(k=>inside===DEEP(k));
+function tags(){const ks=!ready?[]:mode?(lit()||[]):sel!==null?[]:stage.clientWidth<=640?[]:keys.filter(k=>inside===DEEP(k));
   $('tags').innerHTML=ks.map(k=>`<div class="tag" data-k="${k}" style="--c:${REGIONS[k].c}">${REGIONS[k].n}${mode?`<small>${ACTS[sel].r[k]}</small>`:''}</div>`).join('')}
 const pr=p=>{const v=p.clone().project(cam);return[(v.x+1)/2*stage.clientWidth,(1-v.y)/2*stage.clientHeight]};
 function overlay(){const w=stage.clientWidth,h=stage.clientHeight,small=w<=640;let s='';const placed=[];
@@ -185,15 +150,15 @@ R.domElement.addEventListener('pointerup',e=>{if(!down||!ready||Math.hypot(e.cli
   const hit=ray.intersectObjects(scene.children.filter(o=>o.isMesh&&o.visible)).map(h=>({k:h.object.keys[h.face.materialIndex],p:h.point})).filter(h=>h.k!=='core');
   // Seen through the faded cortex, a deep region wins over the shell in front of it.
   const h=(mats.prefrontal.transparent||mats.motor.transparent)?hit.find(h=>!mats[h.k].transparent)||hit[0]:hit[0];
-  if(!h){if(mode!==2)pick(null);return}if(mode)setMode(0);pick(h.k,h.p)});
-$('list').onclick=e=>{const b=e.target.closest('button');if(b&&mode===2){setMode(0);pick(b.dataset.k);return}if(b){const k=mode?+b.dataset.k:b.dataset.k;pick(k===sel?null:k)}};
-function setMode(m){mode=m;sel=null;card.hidden=true;$('m0').setAttribute('aria-pressed',!m);$('m1').setAttribute('aria-pressed',m===1);$('m2').setAttribute('aria-pressed',m===2);if(m===2)daily();chips();shift();paint()}
-$('m0').onclick=()=>setMode(0);$('m1').onclick=()=>{setMode(1);pick(0)};$('m2').onclick=()=>setMode(2);
-$('in').onclick=()=>{inside=!inside;if(mode===2)paint();else pick(null)};
-addEventListener('keydown',e=>{if(e.key==='Escape')mode===2?setMode(0):pick(null)});
+  if(!h){pick(null);return}if(mode)setMode(0);pick(h.k,h.p)});
+$('list').onclick=e=>{const b=e.target.closest('button');if(b){const k=mode?+b.dataset.k:b.dataset.k;pick(k===sel?null:k)}};
+function setMode(m){mode=m;sel=null;card.hidden=true;$('m0').setAttribute('aria-pressed',!m);$('m1').setAttribute('aria-pressed',!!m);chips();shift();paint()}
+$('m0').onclick=()=>setMode(0);$('m1').onclick=()=>{setMode(1);pick(0)};
+$('in').onclick=()=>{inside=!inside;pick(null)};
+addEventListener('keydown',e=>{if(e.key==='Escape')pick(null)});
 const ro=new ResizeObserver(()=>{const w=stage.clientWidth,h=stage.clientHeight;if(!w||!h)return;R.setSize(w,h);cam.aspect=w/h;cam.position.sub(C).setLength(dist()).add(C);shift();cam.updateProjectionMatrix();ctl.update();tags()});ro.observe(stage);
 const mo=new MutationObserver(paint);mo.observe(document.documentElement,{attributeFilter:['data-theme']});matchMedia('(prefers-color-scheme:dark)').addEventListener('change',paint);
-chips();refresh();link();requestAnimationFrame(frame);
+chips();requestAnimationFrame(frame);
 boot().catch(()=>{$('load').textContent='ما قدرنا نحمّل النموذج. حدّث الصفحة وجرّب مرة ثانية.'});
 }
 </script></body></html>

@@ -96,23 +96,6 @@ thalamus:{n:"المهاد",s:"Thalamus",c:"#9b6bff",v:[-1,.35,.2],deep:1,
  g:"يساعدك تركّز على المهم وأنت صاحي، وتكمّل نومك رغم الأصوات حولك.",
  e:["مراجعة: دوائر المهاد أساسية في إيقاعات النوم وفي الانتباه.", "https://pmc.ncbi.nlm.nih.gov/articles/PMC5131525", "مراجعة المهاد والقشرة"]}
 };
-// Activities whose main regions go past the lists that name them.
-const ALSO=[
-[/جري|سباحة|دراجة|المشي|نط الحبل|رقص|كورة|(?<!ا)كرة|تنس(?!ي)|بادل|ريشة|تسلق|ملاكمة|سكوات|ضغط$|أثقال|وزن|يوغا|تاي تشي|تجديف|زومبا|جمباز|تزلج|سكيت|أمواج|هيت|كاراتيه|قتال|توازن|كور /,["motor","cerebellum"]],
-[/^القراءة|^قراءة الترجمة/,["vision","temporal","wernicke"]],
-[/العزف|الغناء|موسيقى|أغنية|بودكاست|محاضرة|استماع|كتاب صوتي/,["hearing"]],
-[/المحادثة|الإلقاء|التحدث|النقاش|مكالم|حكاية قصة/,["broca","wernicke","hearing","motor"]],
-[/الجري|السباحة|الدراجة|المشي السريع/,["brainstem","hippocampus"]],
-[/النوم الكافي|النوم العميق|^النوم$/,["brainstem","thalamus","hippocampus"]],
-[/حفظ القرآن|المذاكرة|تعلّم لغة|كلمات جديدة/,["prefrontal","hippocampus","temporal"]],
-[/العزف|الكتابة باليد/,["motor","touch","cerebellum"]],
-[/التأمل|التنفس/,["prefrontal","insula","brainstem"]],
-[/ألغاز|الحساب|الشطرنج/,["prefrontal","parietal"]]
-];
-const EASY={amygdala:"موسيقى مؤثرة أو مرعبة",brainstem:"التنفس البطيء والعميق",insula:"ملاحظة نَفَسك",thalamus:"التركيز على صوت واحد",reward:"شطب بند من القائمة"};
-const MAP={};
-for(const k in REGIONS)for(const a of REGIONS[k].a)(MAP[a]=MAP[a]||new Set()).add(k);
-for(const a in MAP)for(const[t,ks]of ALSO)if(t.test(a))ks.forEach(k=>MAP[a].add(k));
 // Shortest session worth doing: [which activities, how long, study]. The first match wins, and only a study's own dose is starred.
 const S={bike:["١٠ دقائق دراجة خفيفة جداً حسّنت الذاكرة مباشرة","https://pmc.ncbi.nlm.nih.gov/articles/PMC6187140","Suwabe 2018"],
 bal:["جلسات توازن من ١١ إلى ١٥ دقيقة كانت الأكثر فايدة للشباب","https://pubmed.ncbi.nlm.nih.gov/25430598/","Lesinski 2015"],
@@ -154,4 +137,4 @@ const ACTS=[
 {n:"أخاف أو أتوتر",m:"لحظات",v:[-1,.1,-.3],r:{amygdala:"تطلق الإنذار",brainstem:"يسرّع نبضك",insula:"تحس بالخفقان",prefrontal:"يحاول يهدّيك"},
  w:"الأدرينالين يرتفع، وعضلاتك تستعد، وتركيزك يضيق على الخطر.",g:"مفيد وقت الخطر الحقيقي. إذا طوّل، النفس البطيء يساعدك ترجع لهدوئك."}
 ];
-if(typeof module!=="undefined")module.exports={dur,S,REGIONS,ACTS,MAP,EASY};
+if(typeof module!=="undefined")module.exports={dur,S,REGIONS,ACTS};
